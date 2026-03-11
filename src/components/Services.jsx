@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import {
     Brain,
     ShieldAlert,
@@ -9,7 +10,7 @@ import {
     ArrowUpRight
 } from 'lucide-react';
 
-const ServiceCard = ({ icon: Icon, title, items, colorClass }) => (
+const ServiceCard = ({ icon: Icon, title, description, colorClass, id }) => (
     <motion.div
         whileHover={{ y: -10 }}
         className="premium-card p-8 flex flex-col h-full"
@@ -18,46 +19,48 @@ const ServiceCard = ({ icon: Icon, title, items, colorClass }) => (
             <Icon className="w-8 h-8 text-primary" />
         </div>
         <h3 className="text-2xl font-serif font-bold text-primary mb-4">{title}</h3>
-        <ul className="space-y-3 mb-8 flex-grow">
-            {items.map((item, idx) => (
-                <li key={idx} className="flex items-center gap-2 text-primary/70">
-                    <div className="w-1.5 h-1.5 rounded-full bg-accent-lavender" />
-                    {item}
-                </li>
-            ))}
-        </ul>
-        <button className="flex items-center gap-2 text-primary font-semibold hover:text-accent-lavender transition-colors group">
-            Learn More
-            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-        </button>
+        <p className="text-primary/70 mb-8 flex-grow leading-relaxed">
+            {description}
+        </p>
+        <Link
+            to={`/service/${id}`}
+            className="flex items-center gap-2 text-primary font-bold tracking-widest text-xs uppercase group/btn"
+        >
+            KNOW MORE
+            <ArrowUpRight className="w-4 h-4 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform" />
+        </Link>
     </motion.div>
 );
 
 const Services = () => {
     const categories = [
         {
-            title: "Mental Wellness",
             icon: Brain,
+            title: "Mental Wellness",
+            description: "Alleviate suffering from anxiety, depression, and addiction through mindful intervention.",
             colorClass: "bg-indigo-50",
-            items: ["Anxiety", "Depression", "Stress", "Fear & Phobia", "Addiction Recovery"]
+            id: "anxiety"
         },
         {
-            title: "Mental Strength",
             icon: Sparkles,
+            title: "Mental Strength",
+            description: "Build resilience and focus using manifestation, meditation, and hypnotherapy.",
             colorClass: "bg-purple-50",
-            items: ["Meditation", "Manifestation", "Hypnotherapy", "Reiki Healing", "Self-development"]
+            id: "meditation"
         },
         {
-            title: "Relationship Coaching",
             icon: HeartHandshake,
+            title: "Relationship",
+            description: "Mend and strengthen your bonds with yourself and the world around you.",
             colorClass: "bg-pink-50",
-            items: ["Relationship with yourself", "Relationship with others"]
+            id: "relationship-you"
         },
         {
-            title: "Spiritual Guidance",
             icon: Compass,
+            title: "Spiritual Growth",
+            description: "Explore deeper dimensions of purpose through Tarot, NLP, and PLR guidance.",
             colorClass: "bg-amber-50",
-            items: ["Tarot Reading", "Numerology", "NLP Coaching", "Past Life Regression"]
+            id: "tarot"
         }
     ];
 

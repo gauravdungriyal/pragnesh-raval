@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ChevronDown, ChevronRight } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { Menu, X, ChevronDown, ChevronRight, Instagram, Facebook, Phone, Calendar } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '../utils/cn';
 
@@ -8,6 +9,7 @@ const Navbar = () => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [activeCategory, setActiveCategory] = useState(null);
     const [isServicesOpen, setIsServicesOpen] = useState(false);
+    const { pathname } = useLocation();
 
     useEffect(() => {
         const handleScroll = () => {
@@ -17,33 +19,59 @@ const Navbar = () => {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
+    const getHref = (id) => {
+        if (pathname === '/') return `#${id}`;
+        return `/#${id}`;
+    };
+
     const serviceData = [
         {
             title: "Mental Wellness",
-            items: ["Addiction", "Anxiety", "Depression", "Fear/Phobia", "Stress"]
+            items: [
+                { name: "Addiction", id: "addiction" },
+                { name: "Anxiety", id: "anxiety" },
+                { name: "Depression", id: "depression" },
+                { name: "Fear/Phobia", id: "fear-phobia" },
+                { name: "Stress", id: "stress" }
+            ]
         },
         {
             title: "Mental Strength",
-            items: ["Meditation", "Manifestation", "Reiki", "Hypnotherapy", "Self-Development & Skills"]
+            items: [
+                { name: "Meditation", id: "meditation" },
+                { name: "Manifestation", id: "manifestation" },
+                { name: "Reiki", id: "reiki" },
+                { name: "Hypnotherapy", id: "hypnotherapy" },
+                { name: "Self-Development & Skills", id: "self-development" }
+            ]
         },
         {
             title: "Relationship",
-            items: ["Relationship With Rest", "Relationship With You"]
+            items: [
+                { name: "Relationship with You", id: "relationship-you" },
+                { name: "Relationship with Rest of the World", id: "relationship-world" }
+            ]
         },
         {
             title: "Other Services",
-            items: ["Tarot", "Signature Analysis", "Numerology", "NLP", "PLR"]
+            items: [
+                { name: "Tarot", id: "tarot" },
+                { name: "Signature Analysis", id: "signature-analysis" },
+                { name: "Numerology", id: "numerology" },
+                { name: "NLP", id: "nlp" },
+                { name: "PLR", id: "plr" }
+            ]
         }
     ];
 
     const navLinks = [
-        { name: 'Home', href: '#home' },
+        { name: 'Home', href: '/' },
     ];
 
     const otherLinks = [
-        { name: 'About', href: '#about' },
-        { name: 'Process', href: '#process' },
-        { name: 'Testimonials', href: '#testimonials' },
+        { name: 'About', id: 'about' },
+        { name: 'Process', id: 'process' },
+        { name: 'Testimonials', id: 'testimonials' },
     ];
 
     return (
@@ -54,11 +82,11 @@ const Navbar = () => {
             )}
         >
             <div className="max-w-7xl mx-auto flex items-center justify-between">
-                <div className="flex items-center gap-2">
+                <Link to="/" className="flex items-center gap-2">
                     <span className="text-2xl font-serif font-bold tracking-tight text-primary">
                         Pragnesh Raval
                     </span>
-                </div>
+                </Link>
 
                 {/* Desktop Nav */}
                 <div className="hidden md:flex items-center gap-8">
@@ -127,17 +155,17 @@ const Navbar = () => {
                                                     className="absolute left-full top-0 bg-white shadow-2xl border-l border-neutral-100 min-w-[200px]"
                                                 >
                                                     {serviceData[activeCategory].items.map((item, idx) => (
-                                                        <a
+                                                        <Link
                                                             key={idx}
-                                                            href="#services"
+                                                            to={`/service/${item.id}`}
                                                             className="block px-6 py-4 text-sm text-primary hover:bg-neutral-50 transition-colors border-b border-neutral-100 last:border-0 whitespace-nowrap"
                                                             onClick={() => {
                                                                 setIsServicesOpen(false);
                                                                 setActiveCategory(null);
                                                             }}
                                                         >
-                                                            {item}
-                                                        </a>
+                                                            {item.name}
+                                                        </Link>
                                                     ))}
                                                 </motion.div>
                                             )}
@@ -151,7 +179,7 @@ const Navbar = () => {
                     {otherLinks.map((link) => (
                         <a
                             key={link.name}
-                            href={link.href}
+                            href={getHref(link.id)}
                             className="text-sm font-medium text-primary/80 hover:text-primary transition-colors"
                         >
                             {link.name}
@@ -159,7 +187,7 @@ const Navbar = () => {
                     ))}
 
                     <a
-                        href="#booking"
+                        href={getHref("booking")}
                         className="px-6 py-2.5 bg-primary text-white rounded-full text-sm font-semibold hover:bg-primary-light transition-all hover:shadow-lg active:scale-95"
                     >
                         Book a Session
@@ -185,14 +213,14 @@ const Navbar = () => {
                         className="md:hidden absolute top-full left-0 right-0 bg-white border-b border-neutral-100 p-6 flex flex-col gap-4 overflow-hidden"
                     >
                         {navLinks.map((link) => (
-                            <a
+                            <Link
                                 key={link.name}
-                                href={link.href}
+                                to={link.href}
                                 className="text-lg font-medium text-primary"
                                 onClick={() => setIsMobileMenuOpen(false)}
                             >
                                 {link.name}
-                            </a>
+                            </Link>
                         ))}
 
                         {/* Simple accordion for mobile services */}
@@ -203,7 +231,14 @@ const Navbar = () => {
                                     <p className="text-sm font-bold text-primary/60 mb-2">{cat.title}</p>
                                     <div className="flex flex-wrap gap-2">
                                         {cat.items.map((item, i) => (
-                                            <a key={i} href="#services" onClick={() => setIsMobileMenuOpen(false)} className="px-3 py-1 bg-neutral-100 rounded-full text-xs text-primary">{item}</a>
+                                            <Link 
+                                                key={i} 
+                                                to={`/service/${item.id}`} 
+                                                onClick={() => setIsMobileMenuOpen(false)} 
+                                                className="px-3 py-1 bg-neutral-100 rounded-full text-xs text-primary"
+                                            >
+                                                {item.name}
+                                            </Link>
                                         ))}
                                     </div>
                                 </div>
@@ -211,22 +246,22 @@ const Navbar = () => {
                         </div>
 
                         {otherLinks.map((link) => (
-                            <a
+                            <Link
                                 key={link.name}
-                                href={link.href}
+                                to={getHref(link.id)}
                                 className="text-lg font-medium text-primary"
                                 onClick={() => setIsMobileMenuOpen(false)}
                             >
                                 {link.name}
-                            </a>
+                            </Link>
                         ))}
-                        <a
-                            href="#booking"
+                        <Link
+                            to={getHref("booking")}
                             className="w-full py-3 bg-primary text-white rounded-xl text-center font-bold"
                             onClick={() => setIsMobileMenuOpen(false)}
                         >
                             Book a Session
-                        </a>
+                        </Link>
                     </motion.div>
                 )}
             </AnimatePresence>

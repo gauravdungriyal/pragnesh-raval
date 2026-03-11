@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -6,46 +7,48 @@ import Services from './components/Services';
 import Process from './components/Process';
 import Testimonials from './components/Testimonials';
 import Booking from './components/Booking';
+import DetailedServices from './components/DetailedServices';
+import OtherServices from './components/OtherServices';
 import CTABanner from './components/CTABanner';
 import Footer from './components/Footer';
+import ServicePage from './components/ServicePage';
+
+// Scroll to top on route change component
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+};
+
+const HomePage = () => (
+  <>
+    <div id="home"><Hero /></div>
+    <div id="about"><About /></div>
+    <div id="services"><Services /></div>
+    <DetailedServices />
+    <div id="process"><Process /></div>
+    <OtherServices />
+    <Testimonials />
+    <CTABanner />
+    <div id="booking"><Booking /></div>
+  </>
+);
 
 function App() {
-  // Smooth scroll implementation for all anchor links
-  useEffect(() => {
-    const handleAnchorClick = (e) => {
-      const target = e.target.closest('a');
-      if (target && target.hash && target.origin === window.location.origin) {
-        const element = document.querySelector(target.hash);
-        if (element) {
-          e.preventDefault();
-          window.scrollTo({
-            top: element.offsetTop,
-            behavior: 'smooth'
-          });
-          // Update URL without jump
-          window.history.pushState(null, null, target.hash);
-        }
-      }
-    };
-
-    document.addEventListener('click', handleAnchorClick);
-    return () => document.removeEventListener('click', handleAnchorClick);
-  }, []);
-
   return (
-    <div className="min-h-screen font-sans selection:bg-accent-lavender/30 selection:text-primary">
-      <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Services />
-        <Process />
-        <Testimonials />
-        <Booking />
-        <CTABanner />
-      </main>
-      <Footer />
-    </div>
+    <Router>
+      <ScrollToTop />
+      <div className="min-h-screen font-sans selection:bg-accent-lavender/30 selection:text-primary">
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/service/:id" element={<ServicePage />} />
+        </Routes>
+        <Footer />
+      </div>
+    </Router>
   );
 }
 

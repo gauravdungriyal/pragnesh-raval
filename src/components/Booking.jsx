@@ -11,11 +11,23 @@ const Booking = () => {
     };
 
     const services = [
-        "Mental Wellness Coaching",
-        "Mental Strength & Meditation",
-        "Relationship Coaching",
-        "Spiritual Guidance & Tarot",
-        "Other Consultation"
+        "Addiction",
+        "Anxiety",
+        "Depression",
+        "Fear/Phobia",
+        "Stress",
+        "Meditation",
+        "Manifestation",
+        "Reiki",
+        "Hypnotherapy",
+        "Self-Development & Skills",
+        "Relationship with You",
+        "Relationship with Rest of the World",
+        "Tarot",
+        "Signature Analysis",
+        "Numerology",
+        "NLP",
+        "PLR"
     ];
 
     if (isSubmitted) {

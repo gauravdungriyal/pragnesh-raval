@@ -1,9 +1,29 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import pragneshImg from '../assets/pragnesh-raval.png';
 
+const heroContent = [
+    {
+        title: <>Unleash the <span className="italic text-accent-lavender">Best</span> in You</>,
+        description: <>With us break all your <span className="text-primary font-medium">mental barriers</span> and achieve the best version of yourself, you are just one step away from the change.</>
+    },
+    {
+        title: <>You deserve to be <span className="italic text-accent-lavender">happy</span></>,
+        description: <>Free yourself from self doubts & overcome all your fear, problem, issues with <span className="text-primary font-medium">India's best Modern Mental Health Monk.</span></>
+    }
+];
+
 const Hero = () => {
+    const [currentIndex, setCurrentIndex] = useState(0);
+
+    useEffect(() => {
+        const timer = setInterval(() => {
+            setCurrentIndex((prev) => (prev + 1) % heroContent.length);
+        }, 3500);
+        return () => clearInterval(timer);
+    }, []);
+
     return (
         <section id="home" className="relative min-h-screen flex items-center pt-20 overflow-hidden bg-neutral-soft">
             {/* Background Shapes */}
@@ -37,30 +57,37 @@ const Hero = () => {
             </div>
 
             <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
-                <div className="max-w-2xl text-center md:text-left">
-                    <motion.h1
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8 }}
-                        className="text-5xl md:text-7xl font-serif font-bold text-primary mb-6 leading-[1.1]"
-                    >
-                        Unleash the <span className="italic text-accent-lavender">Best</span> in You
-                    </motion.h1>
+                <div className="max-w-2xl text-center md:text-left min-h-[400px] flex flex-col justify-center">
+                    {/* Fixed-height container to prevent layout shift */}
+                    <div className="relative h-[280px] sm:h-[240px] md:h-[320px] flex flex-col justify-center">
+                        <AnimatePresence mode="wait" initial={false}>
+                            <motion.div
+                                key={currentIndex}
+                                initial={{ opacity: 0, y: 10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: -10 }}
+                                transition={{ 
+                                    duration: 0.8, 
+                                    ease: [0.4, 0, 0.2, 1] // Premium ease-in-out
+                                }}
+                                className="absolute inset-0 flex flex-col justify-center"
+                            >
+                                <h1 className="text-5xl md:text-7xl font-serif font-bold text-primary mb-6 leading-[1.1]">
+                                    {heroContent[currentIndex].title}
+                                </h1>
 
-                    <motion.p
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 0.2 }}
-                        className="text-lg md:text-xl text-primary/70 mb-10 leading-relaxed font-light"
-                    >
-                        With us break all your <span className="text-primary font-medium">mental barriers</span> and achieve the best version of yourself, you are just one step away from the change.
-                    </motion.p>
+                                <p className="text-lg md:text-xl text-primary/70 mb-0 leading-relaxed font-light">
+                                    {heroContent[currentIndex].description}
+                                </p>
+                            </motion.div>
+                        </AnimatePresence>
+                    </div>
 
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, delay: 0.4 }}
-                        className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start"
+                        className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start mt-10"
                     >
                         <a
                             href="#booking"
